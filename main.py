@@ -17,6 +17,11 @@ from localuri.review_uri import (
     afiseaza_reviewuri
 )
 
+from autentificare.autentificare import (
+    inregistreaza_utilizator,
+    autentifica_utilizator
+)
+
 
 def afiseaza_toate_localurile():
     for local in localuri:
@@ -29,8 +34,66 @@ def afiseaza_toate_localurile():
         )
 
 
+def autentificare_meniu(utilizatori):
+    utilizator = None
+
+    while utilizator is None:
+        print("\n===== BINE AI VENIT =====")
+        print("1. Inregistrare")
+        print("2. Autentificare")
+        print("0. Iesire")
+
+        optiune = input("Alege o optiune: ")
+
+        try:
+            if optiune == "1":
+                username = input("Username: ")
+                parola = input("Parola: ")
+
+                inregistreaza_utilizator(
+                    username,
+                    parola,
+                    utilizatori
+                )
+
+                print("Cont creat cu succes!")
+
+            elif optiune == "2":
+                username = input("Username: ")
+                parola = input("Parola: ")
+
+                utilizator = autentifica_utilizator(
+                    username,
+                    parola,
+                    utilizatori
+                )
+
+                if utilizator is None:
+                    print("Username sau parola incorecta!")
+                else:
+                    print("Autentificare reusita!")
+
+            elif optiune == "0":
+                return None
+
+            else:
+                print("Optiune invalida!")
+
+        except ValueError as eroare:
+            print("Eroare:", eroare)
+
+    return utilizator
+
+
 def main():
+    utilizatori = {}
     reviewuri = []
+
+    utilizator = autentificare_meniu(utilizatori)
+
+    if utilizator is None:
+        print("La revedere!")
+        return
 
     while True:
         print("\n===== RESTAURANT & CAFE FINDER =====")
@@ -88,7 +151,7 @@ def main():
 
                 review = creeaza_review(
                     len(reviewuri) + 1,
-                    "utilizator",
+                    utilizator["username"],
                     id_local,
                     nota,
                     comentariu
@@ -107,7 +170,7 @@ def main():
                 break
 
             else:
-                print("Optiune invalida.")
+                print("Optiune invalida!")
 
         except ValueError as eroare:
             print("Eroare:", eroare)
