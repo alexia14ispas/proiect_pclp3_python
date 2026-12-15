@@ -2,15 +2,17 @@ import hashlib
 import secrets
 
 from .validare import valideaza_username, valideaza_parola
+from baza_date.utilizatori_db import (
+    adauga_utilizator_db,
+    obtine_utilizator_db
+)
 
 
-def inregistreaza_utilizator(username, parola, utilizatori):
+def inregistreaza_utilizator(username, parola):
     username = valideaza_username(username)
     valideaza_parola(parola)
 
-    cheie = username.lower()
-
-    if cheie in utilizatori:
+    if obtine_utilizator_db(username.lower()) is not None:
         raise ValueError("Acest username exista deja.")
 
     sare = secrets.token_hex(16)
@@ -22,22 +24,19 @@ def inregistreaza_utilizator(username, parola, utilizatori):
         200000
     ).hex()
 
-    utilizator = {
+    adauga_utilizator_db(username.lower(), sare, parola_hash)
+
+    return {
         "username": username,
         "sare": sare,
         "parola_hash": parola_hash
     }
 
-    utilizatori[cheie] = utilizator
 
-    return utilizator
-
-
-def autentifica_utilizator(username, parola, utilizatori):
+def autentifica_utilizator(username, parola):
     username = username.strip()
-    cheie = username.lower()
 
-    utilizator = utilizatori.get(cheie)
+    utilizator = obtine_utilizator_db(username.lower())
 
     if utilizator is None:
         return None
@@ -54,3 +53,5 @@ def autentifica_utilizator(username, parola, utilizatori):
         utilizator["parola_hash"]
     ):
         return utilizator
+
+    return None

@@ -14,7 +14,7 @@ def conectare():
     conexiune = sqlite3.connect(NUME_BAZA_DATE)
     conexiune.execute("PRAGMA foreign_keys = ON")
     return conexiune
-
+    print("Baza de date folosita:", NUME_BAZA_DATE)
 
 def creeaza_tabele():
     conexiune = conectare()
@@ -53,6 +53,13 @@ def creeaza_tabele():
             FOREIGN KEY (id_local) REFERENCES localuri(id)
         )
     """)
-
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS utilizatori (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL UNIQUE,
+            sare TEXT NOT NULL,
+            parola_hash TEXT NOT NULL
+        )
+    """)
     conexiune.commit()
     conexiune.close()

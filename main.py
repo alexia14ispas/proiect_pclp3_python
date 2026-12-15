@@ -1,5 +1,7 @@
 
+
 from localuri.date_localuri import localuri
+from baza_date.database import creeaza_tabele
 
 from localuri.restaurante import (
     afiseaza_restaurante,
@@ -34,7 +36,7 @@ def afiseaza_toate_localurile():
         )
 
 
-def autentificare_meniu(utilizatori):
+def autentificare_meniu():
     utilizator = None
 
     while utilizator is None:
@@ -52,8 +54,7 @@ def autentificare_meniu(utilizatori):
 
                 inregistreaza_utilizator(
                     username,
-                    parola,
-                    utilizatori
+                    parola
                 )
 
                 print("Cont creat cu succes!")
@@ -64,8 +65,7 @@ def autentificare_meniu(utilizatori):
 
                 utilizator = autentifica_utilizator(
                     username,
-                    parola,
-                    utilizatori
+                    parola
                 )
 
                 if utilizator is None:
@@ -86,10 +86,11 @@ def autentificare_meniu(utilizatori):
 
 
 def main():
-    utilizatori = {}
+    creeaza_tabele()
+
     reviewuri = []
 
-    utilizator = autentificare_meniu(utilizatori)
+    utilizator = autentificare_meniu()
 
     if utilizator is None:
         print("La revedere!")
@@ -123,11 +124,8 @@ def main():
                 specific = input("Specific culinar: ")
 
                 rezultat = cauta_restaurante(
-                    localuri,
-                    locatie or None,
-                    specific or None
+                    localuri, locatie or None, specific or None
                 )
-
                 afiseaza_restaurante(rezultat)
 
             elif alegere == "5":
@@ -135,11 +133,8 @@ def main():
                 specific = input("Specific: ")
 
                 rezultat = cauta_cafenele(
-                    localuri,
-                    locatie or None,
-                    specific or None
+                    localuri, locatie or None, specific or None
                 )
-
                 afiseaza_cafenele(rezultat)
 
             elif alegere == "6":
@@ -158,7 +153,6 @@ def main():
                 )
 
                 adauga_review(reviewuri, review, localuri)
-
                 print("Review adaugat cu succes!")
 
             elif alegere == "7":
