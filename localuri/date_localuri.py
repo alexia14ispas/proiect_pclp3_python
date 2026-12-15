@@ -47,4 +47,14 @@ localuri = [
         "pret_mediu": 30, "atmosfera": "Creativa",
         "program": "08:00-18:00"
     },
+    {
+        "id": 9,
+        "nume": "Urban Bistro",
+        "categorie": "restaurant",
+        "locatie": "Brasov",
+        "specific": "International",
+        "pret_mediu": 65,
+        "atmosfera": "Moderna",
+        "program": "09:00-22:00"
+    },
 ]
